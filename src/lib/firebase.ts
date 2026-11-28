@@ -1,16 +1,14 @@
 import { initializeApp } from 'firebase/app';
 import { getDatabase } from 'firebase/database';
 
-// TODO: replace every value with the firebaseConfig from your own Firebase project
-// (Project settings → General → Your apps → iwamad-mobile).
 const firebaseConfig = {
-  apiKey: 'REPLACE_ME',
-  authDomain: 'REPLACE_ME.firebaseapp.com',
-  databaseURL: 'https://iwamad-chat-xxxxx-default-rtdb.europe-west1.firebasedatabase.app',
-  projectId: 'REPLACE_ME',
-  storageBucket: 'REPLACE_ME.firebasestorage.app',
-  messagingSenderId: 'REPLACE_ME',
-  appId: 'REPLACE_ME',
+  apiKey: 'AIzaSyAN•••••••••••••••••••••••••••••••',
+  authDomain: 'iwamad-chat-78cc3.firebaseapp.com',
+  databaseURL: 'https://iwamad-chat-78cc3-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'iwamad-chat-78cc3',
+  storageBucket: 'iwamad-chat-78cc3.firebasestorage.app',
+  messagingSenderId: '1043269354704',
+  appId: '1:1043269354704:web:d0e31660460feddee88ad5',
 };
 
 export const app = initializeApp(firebaseConfig);

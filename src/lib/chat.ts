@@ -18,7 +18,7 @@ export type ChatMessage = {
   deviceId: string;
 };
 
-const MY_NAME = 'Zheleu';
+const MY_NAME = 'Yergazy';
 export const AUTHOR = `${MY_NAME} (${Platform.OS})`;
 
 // A new random id every time the app starts: it tells this app's messages from others'.
