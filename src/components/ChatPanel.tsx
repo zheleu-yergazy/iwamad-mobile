@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { useAuth } from '../context/AuthContext';
 import { useChat } from '../hooks/useChat';
 import { sendMessage } from '../lib/chat';
 import { askNotificationPermission } from '../lib/notifications';
@@ -11,6 +13,7 @@ type ChatPanelProps = {
 
 export default function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
   const { messages, status } = useChat(eventId, eventTitle);
+  const { user } = useAuth();
   const [text, setText] = useState('');
   const trimmed = text.trim();
 
@@ -22,8 +25,12 @@ export default function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
     if (trimmed.length === 0) {
       return;
     }
-    sendMessage(eventId, trimmed);
-    setText('');
+    try {
+      sendMessage(eventId, trimmed).catch(() => {});
+      setText('');
+    } catch {
+      router.push('/login');
+    }
   };
 
   let statusText: string | null = null;
@@ -40,26 +47,37 @@ export default function ChatPanel({ eventId, eventTitle }: ChatPanelProps) {
   return (
     <View style={styles.panel}>
       <Text style={styles.heading}>Live chat</Text>
-      <TextInput
-        style={styles.input}
-        value={text}
-        onChangeText={setText}
-        placeholder="Write a message"
-        maxLength={200}
-        onSubmitEditing={onSend}
-        returnKeyType="send"
-      />
-      <Pressable
-        onPress={onSend}
-        disabled={trimmed.length === 0}
-        style={({ pressed }) => [
-          styles.button,
-          trimmed.length === 0 && styles.buttonDisabled,
-          pressed && styles.buttonPressed,
-        ]}
-      >
-        <Text style={styles.buttonText}>Send</Text>
-      </Pressable>
+      {user ? (
+        <>
+          <TextInput
+            style={styles.input}
+            value={text}
+            onChangeText={setText}
+            placeholder="Write a message"
+            maxLength={200}
+            onSubmitEditing={onSend}
+            returnKeyType="send"
+          />
+          <Pressable
+            onPress={onSend}
+            disabled={trimmed.length === 0}
+            style={({ pressed }) => [
+              styles.button,
+              trimmed.length === 0 && styles.buttonDisabled,
+              pressed && styles.buttonPressed,
+            ]}
+          >
+            <Text style={styles.buttonText}>Send</Text>
+          </Pressable>
+        </>
+      ) : (
+        <Pressable
+          onPress={() => router.push('/login')}
+          style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        >
+          <Text style={styles.buttonText}>Sign in to chat</Text>
+        </Pressable>
+      )}
       {statusText !== null && <Text style={styles.status}>{statusText}</Text>}
       {newestFirst.map((m) => (
         <Text key={m.id} style={styles.message}>
